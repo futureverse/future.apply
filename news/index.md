@@ -4,7 +4,7 @@
 
 ### Bug Fixes
 
-- When option ‘future.globals.maxSize’ was unset, which is the default,
+- When option ‘future.globals.maxSize’ was unset,
   [`future_lapply()`](https://future.apply.futureverse.org/reference/future_lapply.md),
   [`future_apply()`](https://future.apply.futureverse.org/reference/future_apply.md),
   etc. fell back to a hardcoded 500 MiB limit.
