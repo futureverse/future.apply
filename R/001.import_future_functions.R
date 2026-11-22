@@ -5,6 +5,30 @@ set_random_seed <- import_future("set_random_seed")
 objectSize <- import_future("objectSize")
 asIEC <- import_future("asIEC")
 sQuoteLabel <- import_future("sQuoteLabel")
+stopf <- import_future("stopf")
+isFALSE <- import_future("isFALSE")
+isNA <- import_future("isNA")
+stop_if_not <- import_future("stop_if_not")
+hpaste <- import_future("hpaste")
+trim <- import_future("trim")
+commaq <- import_future("commaq")
+
+## Debug functions imported from 'future'. Their output is controlled by
+## argument 'debug', which defaults to R option 'future.debug'. Here, all
+## calls are already conditioned on 'debug' by the caller, so we default
+## to 'debug = TRUE'
+import_future_debug <- function(name) {
+  fcn <- import_future(name)
+  formals(fcn)[["debug"]] <- TRUE
+  fcn
+}
+mdebug <- import_future_debug("mdebug")
+mdebugf <- import_future_debug("mdebugf")
+mdebug_push <- import_future_debug("mdebug_push")
+mdebugf_push <- import_future_debug("mdebugf_push")
+mdebug_pop <- import_future_debug("mdebug_pop")
+mprint <- import_future_debug("mprint")
+mstr <- import_future_debug("mstr")
 
 ## An environment must be imported when the package is loaded, otherwise
 ## we would get a copy and not share the state with 'future'
