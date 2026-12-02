@@ -12,6 +12,17 @@ stop_if_not <- import_future("stop_if_not")
 hpaste <- import_future("hpaste")
 trim <- import_future("trim")
 commaq <- import_future("commaq")
+stealth_sample.int <- import_future("stealth_sample.int", default = function(n, size = n, replace = FALSE, ...) {
+  oseed <- .GlobalEnv[[".Random.seed"]]
+  on.exit({
+    if (is.null(oseed)) {
+      rm(list = ".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+    } else {
+      .GlobalEnv[[".Random.seed"]] <- oseed
+    }
+  })
+  sample.int(n = n, size = size, replace = replace, ...)
+})
 
 ## Debug functions imported from 'future'. Their output is controlled by
 ## argument 'debug', which defaults to R option 'future.debug'. Here, all
