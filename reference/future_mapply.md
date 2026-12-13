@@ -59,8 +59,8 @@ future_.mapply(
 
 - f:
 
-  A function of the arity \\k\\ if `future_Map()` is called with \\k\\
-  arguments.
+  A function of the arity \\(k\\) if `future_Map()` is called with
+  \\(k\\) arguments.
 
 - x:
 
