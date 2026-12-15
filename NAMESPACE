@@ -44,6 +44,5 @@ importFrom(utils,
   capture.output,
   globalVariables,
   head,
-  packageVersion,
   str
 )

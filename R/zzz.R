@@ -1,9 +1,8 @@
 .package <- new.env()
 
 ## covr: skip=all
-#' @importFrom utils packageVersion
 .onLoad <- function(libname, pkgname) {
-  .package[["version"]] <- packageVersion(pkgname)
+  .package[["version"]] <- get_namespace_version(pkgname)
 
   import_future_functions()
 

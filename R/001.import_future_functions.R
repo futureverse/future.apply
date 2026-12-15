@@ -12,6 +12,16 @@ stop_if_not <- import_future("stop_if_not")
 hpaste <- import_future("hpaste")
 trim <- import_future("trim")
 commaq <- import_future("commaq")
+
+get_namespace_version <- import_future("get_namespace_version", default = function(pkg) {
+  if (!isNamespaceLoaded(pkg)) {
+    stop(sprintf("Namespace is not loaded: %s", sQuote(pkg)), call. = FALSE)
+  }
+  v <- getNamespaceVersion(pkg)[[1L]]
+  structure(list(as.integer(strsplit(v, "[.-]")[[1L]])),
+            class = c("package_version", "numeric_version"))
+})
+
 stealth_sample.int <- import_future("stealth_sample.int", default = function(n, size = n, replace = FALSE, ...) {
   oseed <- .GlobalEnv[[".Random.seed"]]
   on.exit({
