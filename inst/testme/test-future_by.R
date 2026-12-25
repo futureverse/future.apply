@@ -1,9 +1,7 @@
 #' @tags future_by
-#' @tags listenv
 #' @tags sequential multisession multicore
 
 library(future.apply)
-library(listenv)
 
 all_equal_but_call <- function(target, current, ...) {
   attr(target, "call") <- NULL
