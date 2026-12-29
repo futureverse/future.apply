@@ -2,9 +2,10 @@
 
 ## covr: skip=all
 .onLoad <- function(libname, pkgname) {
-  .package[["version"]] <- get_namespace_version(pkgname)
-
+  ## Must be called first, because it imports functions used below
   import_future_functions()
+
+  .package[["version"]] <- get_namespace_version(pkgname)
 
   update_package_option("future.apply.debug", mode = "logical")
   debug <- getOption("future.apply.debug", FALSE)

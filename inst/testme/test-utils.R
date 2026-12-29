@@ -68,6 +68,49 @@ stopifnot(inherits(res, "simpleError"))
 message("*** import_from() ... DONE")
 
 
+message("*** Functions imported when package is loaded ...")
+
+ns <- getNamespace("future.apply")
+future_ns <- getNamespace("future")
+
+## Imported as-is
+names <- c(
+  "make_rng_seeds", "next_random_seed", "set_random_seed",
+  "objectSize", "asIEC", "sQuoteLabel", "stopf", "isFALSE", "isNA",
+  "stop_if_not", "hpaste", "trim", "commaq", "get_namespace_version",
+  "stealth_sample.int"
+)
+for (name in names) {
+  message("- ", name, "()")
+  stopifnot(
+    is.function(ns[[name]]),
+    identical(ns[[name]], future_ns[[name]])
+  )
+}
+
+## Imported with a different default for argument 'debug'
+names <- c(
+  "mdebug", "mdebugf", "mdebug_push", "mdebugf_push", "mdebug_pop",
+  "mprint", "mstr"
+)
+for (name in names) {
+  message("- ", name, "()")
+  stopifnot(
+    is.function(ns[[name]]),
+    identical(body(ns[[name]]), body(future_ns[[name]])),
+    isTRUE(formals(ns[[name]])[["debug"]])
+  )
+}
+
+## Shared environment
+stopifnot(
+  is.environment(ns[[".debug"]]),
+  identical(ns[[".debug"]], future_ns[[".debug"]])
+)
+
+message("*** Functions imported when package is loaded ... DONE")
+
+
 message("*** stop_if_not() ...")
 
 stop_if_not(TRUE)
