@@ -188,7 +188,7 @@ future_lapply <- local({
     "# future.apply::future_lapply(): process chunk of elements while setting random seeds"
     lapply(seq_along(...future.elements_ii), FUN = function(jj) {
        ...future.X_jj <- ...future.elements_ii[[jj]]
-       assign(".Random.seed", ...future.seeds_ii[[jj]], envir = globalenv(), inherits = FALSE)
+       future:::set_random_seed(...future.seeds_ii[[jj]])
        .(expr_FUN)
     })
   })

@@ -156,7 +156,7 @@ future_mapply_internal <- function(FUN, dots, MoreArgs = NULL, SIMPLIFY = TRUE, 
   } else {
     expr <- quote({
       ...future.FUN2 <- function(..., ...future.seeds_ii_jj) {
-        assign(".Random.seed", ...future.seeds_ii_jj, envir = globalenv(), inherits = FALSE)
+        future:::set_random_seed(...future.seeds_ii_jj)
         ...future.FUN(...)
       }
       .mapply(...future.FUN2, dots = c(...future.elements_ii, list(...future.seeds_ii_jj = ...future.seeds_ii)), MoreArgs = MoreArgs)
