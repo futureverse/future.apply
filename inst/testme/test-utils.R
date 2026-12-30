@@ -77,8 +77,7 @@ future_ns <- getNamespace("future")
 names <- c(
   "make_rng_seeds", "next_random_seed", "set_random_seed",
   "objectSize", "asIEC", "sQuoteLabel", "stopf", "isFALSE", "isNA",
-  "stop_if_not", "hpaste", "trim", "commaq", "get_namespace_version",
-  "stealth_sample.int"
+  "stop_if_not", "hpaste", "trim", "commaq"
 )
 for (name in names) {
   message("- ", name, "()")
@@ -87,6 +86,30 @@ for (name in names) {
     identical(ns[[name]], future_ns[[name]])
   )
 }
+
+## Imported as-is, if they exist, otherwise built-in fallbacks are used,
+## e.g. future (<= 1.83.0) does not have get_namespace_version()
+names <- c("get_namespace_version", "stealth_sample.int")
+for (name in names) {
+  message("- ", name, "()")
+  stopifnot(is.function(ns[[name]]))
+  if (exists(name, mode = "function", envir = future_ns, inherits = FALSE)) {
+    stopifnot(identical(ns[[name]], future_ns[[name]]))
+  }
+}
+
+fcn <- ns[["get_namespace_version"]]
+stopifnot(fcn("future.apply") == packageVersion("future.apply"))
+res <- tryCatch(fcn("no_such_package"), error = identity)
+stopifnot(inherits(res, "error"))
+
+## Does not affect the RNG state
+fcn <- ns[["stealth_sample.int"]]
+set.seed(42)
+oseed <- .GlobalEnv[[".Random.seed"]]
+res <- fcn(10L, size = 3L)
+stopifnot(length(res) == 3L, all(res %in% 1:10))
+stopifnot(identical(.GlobalEnv[[".Random.seed"]], oseed))
 
 ## Imported with a different default for argument 'debug'
 names <- c(
