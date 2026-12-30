@@ -31,17 +31,23 @@ make_future_vapply_FUN <- function(FUN, times, valid_types) {
   force(times)
   force(valid_types)
   
+  ## Only 'base' functions are used below. If internal functions such as
+  ## stopf() and stop_if_not() were used, they would be exported as globals
+  ## to the parallel workers, including any source references they carry.
   function(x, ...) {
     value <- FUN(x, ...)
     
     ## Assert expected length
     if (length(value) != times) {
-      stopf("values must be length %d, but FUN(X[[ii]]) result is length %d",
-            times, length(value))
+      stop(sprintf("values must be length %d, but FUN(X[[ii]]) result is length %d",
+                   times, length(value)))
     }
     
     ## Assert expected type
-    stop_if_not(typeof(value) %in% valid_types)
+    if (!typeof(value) %in% valid_types) {
+      stop(sprintf("%s is not TRUE", sQuote("typeof(value) %in% valid_types")),
+           call. = FALSE)
+    }
     
     value
   }
